@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light;
+  --ink: #252525;
+  --muted: #626262;
+  --paper: #fbfaf6;
+  --panel: #ffffff;
+  --line: #ded8cc;
+  --accent: #9d3428;
+  --accent-dark: #76251d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 44px 0 56px;
+}
+
+.intro {
+  margin-bottom: 28px;
+}
+
+.eyebrow,
+.language {
+  margin: 0 0 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1,
+h2,
+.subtitle {
+  margin: 0;
+}
+
+h1 {
+  max-width: 760px;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 0.98;
+}
+
+.subtitle {
+  max-width: 640px;
+  margin-top: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.download-card {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  gap: 18px;
+  min-height: 100%;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+h2 {
+  min-height: 3.8em;
+  font-size: 1.42rem;
+  line-height: 1.18;
+}
+
+.qr {
+  display: block;
+  width: min(100%, 230px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: var(--accent);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--accent-dark);
+}
+
+@media (max-width: 820px) {
+  .downloads {
+    grid-template-columns: 1fr;
+  }
+
+  .download-card {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+  }
+
+  .qr {
+    grid-row: span 2;
+    width: 132px;
+  }
+
+  h2 {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    width: min(100% - 22px, 1120px);
+    padding-top: 30px;
+  }
+
+  .download-card {
+    grid-template-columns: 1fr;
+  }
+
+  .qr {
+    grid-row: auto;
+    width: min(100%, 210px);
+  }
+}

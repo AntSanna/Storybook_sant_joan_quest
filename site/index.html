@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joanino - PDF scaricabili</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">Documenti scaricabili</p>
+        <h1>Joanino e le scintille di Sant Joan</h1>
+        <p class="subtitle">Scegli la versione da scaricare o scansiona il QR code.</p>
+      </section>
+
+      <section class="downloads" aria-label="PDF disponibili">
+        <article class="download-card" data-file="files/joanino-it.pdf">
+          <div>
+            <p class="language">Italiano</p>
+            <h2>Joanino e le scintille di Sant Joan</h2>
+          </div>
+          <img class="qr" alt="QR code per il PDF italiano">
+          <a class="button" href="files/joanino-it.pdf" download>Scarica PDF</a>
+        </article>
+
+        <article class="download-card" data-file="files/joanino-en.pdf">
+          <div>
+            <p class="language">English</p>
+            <h2>Joanino and the Sparks of Sant Joan</h2>
+          </div>
+          <img class="qr" alt="QR code for the English PDF">
+          <a class="button" href="files/joanino-en.pdf" download>Download PDF</a>
+        </article>
+
+        <article class="download-card" data-file="files/joanino-alg.pdf">
+          <div>
+            <p class="language">Algueres</p>
+            <h2>Joanino i les Esquinquides de Sant Joan</h2>
+          </div>
+          <img class="qr" alt="QR code per il PDF in algherese">
+          <a class="button" href="files/joanino-alg.pdf" download>Scarica PDF</a>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const cards = document.querySelectorAll("[data-file]");
+
+      for (const card of cards) {
+        const fileUrl = new URL(card.dataset.file, window.location.href).href;
+        const qr = card.querySelector(".qr");
+        qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=16&data=" + encodeURIComponent(fileUrl);
+      }
+    </script>
+  </body>
+</html>
